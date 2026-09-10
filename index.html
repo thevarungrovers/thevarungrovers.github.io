@@ -1,340 +1,515 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Varun Grover</title>
+    <title>Varun Grover — Developer &amp; Designer</title>
+
     <!-- meta tags -->
     <meta name="author" content="Varun Grover" />
     <meta
-      content="thevarungrovers, @thevarungrovers, varun, varun grover"
+      content="thevarungrovers, @thevarungrovers, varun, varun grover, portfolio, developer, montreal"
       name="keywords"
     />
     <meta name="description" content="Portfolio website of Varun Grover" />
-    <!-- Favicon-->
-    <link id="favicon" rel="icon" type="image/png" href="" />
+    <meta name="theme-color" content="#0a0a12" />
 
-    <!-- Font Awesome icons (free version)-->
-    <script
-      src="https://use.fontawesome.com/releases/v6.1.0/js/all.js"
-      crossorigin="anonymous"
-    ></script>
-
-    <!-- Google Fonts -->
+    <!-- Favicon -->
     <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Jost:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+      id="favicon"
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/img/logos/vg-light-mode.svg"
+    />
+
+    <!-- Theme bootstrap: runs before first paint so there is no flash -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var system = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+          document.documentElement.setAttribute("data-theme", stored || system);
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Vendor CSS Files -->
-    <link href="assets/vendor/aos/aos.css" rel="stylesheet" />
-    <link
-      href="assets/vendor/bootstrap/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+    <!-- Icons -->
     <link
       href="assets/vendor/bootstrap-icons/bootstrap-icons.css"
       rel="stylesheet"
     />
-    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
-    <link
-      href="assets/vendor/glightbox/css/glightbox.min.css"
-      rel="stylesheet"
-    />
-    <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet" />
-    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
 
-    <!-- Template Main CSS File -->
-    <link href="assets/css/style.css" rel="stylesheet" />
-    <!-- custom css files -->
-    <!-- css -->
-    <link rel="stylesheet" href="assets/css/technology.css" />
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/home.css" />
+    <link rel="stylesheet" href="assets/css/works.css" />
+    <link rel="stylesheet" href="assets/css/about.css" />
+    <link rel="stylesheet" href="assets/css/timeline.css" />
+    <link rel="stylesheet" href="assets/css/technology.css" />
     <link rel="stylesheet" href="assets/css/contact.css" />
     <link rel="stylesheet" href="assets/css/footer.css" />
-    <link rel="stylesheet" href="assets/css/works.css" />
-    <link rel="stylesheet" href="assets/css/timeline.css" />
-    <link rel="stylesheet" href="assets/css/about.css" />
   </head>
+
   <body>
-    <header id="header" class="fixed-top">
-      <div class="container d-flex align-items-center">
-        <h1 class="logo me-auto"><a href="index.html">Varun Grover</a></h1>
-        <nav id="navbar" class="navbar">
-          <ul>
-            <li><a class="nav-link scrollto" href="index.html">Home</a></li>
-            <li><a class="nav-link scrollto" href="#works">Works</a></li>
-            <li class="dropdown">
-              <a href="#about"
-                ><span>About</span><i class="bi bi-chevron-down"></i
-              ></a>
-              <ul>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#technologies-used">Technologies Used</a></li>
-              </ul>
-            </li>
-            <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
+    <!-- Preloader -->
+    <div id="preloader" aria-hidden="true">
+      <div class="preloader-mark">VG</div>
+      <div class="preloader-bar"><span></span></div>
+    </div>
+
+    <!-- Scroll progress -->
+    <div class="scroll-progress" aria-hidden="true">
+      <span id="scroll-bar"></span>
+    </div>
+
+    <!-- Ambient background -->
+    <div class="ambient" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+      <span class="grid-overlay"></span>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ======= Header ======= -->
+    <header id="header">
+      <div class="nav-shell">
+        <a class="brand" href="#hero" aria-label="Varun Grover — home">
+          <span class="brand-mark">VG</span>
+          <span class="brand-name">Varun Grover</span>
+        </a>
+
+        <nav id="navbar" class="nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#works">Works</a></li>
+            <li><a class="nav-link" href="#about">About</a></li>
+            <li><a class="nav-link" href="#experience">Experience</a></li>
+            <li><a class="nav-link" href="#education">Education</a></li>
             <li>
-              <button
-                id="theme-toggle"
-                class="nav-link theme-toggle-btn"
-                aria-label="Toggle dark mode"
-              >
-                <i class="bi bi-moon"></i>
-              </button>
+              <a class="nav-link" href="#certifications">Certifications</a>
             </li>
+            <li><a class="nav-link" href="#contact">Contact</a></li>
           </ul>
-          <i class="bi bi-list mobile-nav-toggle"></i>
         </nav>
+
+        <div class="nav-actions">
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle dark mode"
+          >
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
+          <a
+            class="btn btn-primary btn-sm nav-cv"
+            href="assets/Varun_Grover_CV.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="bi bi-download"></i><span>Résumé</span>
+          </a>
+          <button
+            id="nav-toggle"
+            class="icon-btn nav-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="navbar"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
       </div>
     </header>
     <!-- End Header -->
 
-    <!-- Hero Section -->
-    <section id="hero" class="d-flex align-items-center">
-      <div class="container">
-        <div class="row">
-          <div
-            class="col text-center pt-4 pt-lg-0 order-2 order-lg-1"
-            data-aos="fade-up"
-            data-aos-delay="200"
-          >
-            <div class="masterhead-heading text-uppercase">
-              <h1>Hey folks! I'm a&nbsp;<span class="typewriter"></span></h1>
-            </div>
-            <h2>Welcome To My Portfolio</h2>
-            <div
-              class="d-flex justify-content-center justify-content-lg-center"
+    <!-- ======= Hero ======= -->
+    <section id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-reveal>
+            <span class="pulse"></span> Open to new opportunities
+          </p>
+
+          <h1 data-reveal style="--d: 80ms">
+            Hey folks, I&rsquo;m
+            <span class="gradient-text">Varun Grover</span>
+          </h1>
+
+          <p class="hero-role" data-reveal style="--d: 160ms">
+            <span class="hero-role-static">I build things as a</span>
+            <span class="typewriter"
+              ><span id="typewriter-text"></span
+              ><span class="caret" aria-hidden="true"></span
+            ></span>
+          </p>
+
+          <p class="hero-lede" data-reveal style="--d: 240ms">
+            Results-driven professional focused on achieving success through
+            adaptability, problem-solving, and a strong work ethic &mdash;
+            currently leading projects at Lufa Farms in Montreal.
+          </p>
+
+          <div class="hero-cta" data-reveal style="--d: 320ms">
+            <a
+              class="btn btn-primary"
+              href="assets/Varun_Grover_CV.pdf"
+              target="_blank"
+              rel="noopener"
             >
-              <a
-                href="assets/Varun_Grover_CV.pdf"
-                class="btn-get-started scrollto"
-                target="_blank"
-                >Download CV</a
-              >
-              <a href="#contact" class="glightbox btn-watch-video">
-                <i class="bi bi-phone"></i>
-                <span>Contact ME</span>
-              </a>
-            </div>
+              <i class="bi bi-download"></i><span>Download CV</span>
+            </a>
+            <a class="btn btn-ghost" href="#contact">
+              <i class="bi bi-chat-dots"></i><span>Get in touch</span>
+            </a>
           </div>
+
+          <ul
+            class="hero-stats"
+            id="hero-stats"
+            data-reveal
+            style="--d: 400ms"
+          ></ul>
+        </div>
+
+        <div class="hero-visual" data-reveal style="--d: 200ms">
+          <div class="portrait">
+            <div class="portrait-ring"></div>
+            <img src="assets/img/team/me.png" alt="Varun Grover" />
+            <span class="portrait-badge badge-role">
+              <i class="bi bi-briefcase"></i> Project Manager
+            </span>
+            <span class="portrait-badge badge-loc">
+              <i class="bi bi-geo-alt"></i> Montreal, QC
+            </span>
+          </div>
+          <span class="float-chip chip-1"
+            ><img src="assets/img/technology/react_js.png" alt="React"
+          /></span>
+          <span class="float-chip chip-2"
+            ><img src="assets/img/technology/python.png" alt="Python"
+          /></span>
+          <span class="float-chip chip-3"
+            ><img src="assets/img/technology/figma.png" alt="Figma"
+          /></span>
         </div>
       </div>
+
+      <a class="scroll-cue" href="#works" aria-label="Scroll to works">
+        <span class="mouse"></span>
+        <span class="scroll-cue-label">Scroll</span>
+      </a>
     </section>
     <!-- End Hero -->
 
     <main id="main">
-      <!-- Works Section -->
-      <section id="works" class="services section-bg">
-        <div class="container" data-aos="fade-up">
-          <div class="section-title">
-            <h2>Works</h2>
-          </div>
+      <!-- ======= Works ======= -->
+      <section id="works" class="section">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <span class="section-kicker">01 &mdash; Portfolio</span>
+            <h2 class="section-title">Selected <em>Works</em></h2>
+            <p class="section-sub">
+              A few things I have designed, built, and shipped.
+            </p>
+          </header>
 
-          <div class="row"></div>
+          <div class="works-grid" id="works-grid"></div>
         </div>
       </section>
-      <!-- End works Section -->
 
-      <!-- About Me Section -->
-      <section id="about" class="about">
-        <div class="container" data-aos="fade-up">
-          <div class="section-title">
-            <h2>About Me</h2>
-          </div>
+      <!-- ======= About ======= -->
+      <section id="about" class="section section-alt">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <span class="section-kicker">02 &mdash; Profile</span>
+            <h2 class="section-title">About <em>Me</em></h2>
+          </header>
 
-          <div class="row content">
-            <div
-              class="col-lg-6 d-flex justify-content-center justify-content-lg-center"
-            >
-              <div class="dev-img">
-                <img
-                  class="mx-auto rounded-circle"
-                  src="assets/img/team/me.png"
-                  alt="..."
-                />
-                <h4>Varun Grover</h4>
+          <div class="bento">
+            <article class="bento-card bento-lead spotlight" data-reveal>
+              <div class="bento-avatar">
+                <img src="assets/img/team/me.png" alt="Varun Grover" />
               </div>
-            </div>
-            <!-- description -->
-            <div
-              class="col-lg-6 pt-4 pt-lg-0 d-flex justify-content-center justify-content-lg-center"
-            >
-              <p>
-                Results-driven professional focused to achieving success through
-                adaptability, problem-solving, and a strong work ethic.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- End About Me Section -->
-
-      <!-- education Section -->
-      <section id="education" class="services section-bg">
-        <div class="container" data-aos="fade-up">
-          <div class="section-title">
-            <h2>Education</h2>
-          </div>
-
-          <div class="container">
-            <ul class="timeline"></ul>
-          </div>
-        </div>
-      </section>
-      <!-- End education Section -->
-
-      <!-- experience Section -->
-      <section id="experience" class="about">
-        <div class="container" data-aos="fade-up">
-          <div class="section-title">
-            <h2>Experience</h2>
-          </div>
-
-          <ul class="timeline"></ul>
-        </div>
-      </section>
-      <!-- experience Section -->
-
-      <!-- certifications Section -->
-      <section id="certifications" class="services section-bg">
-        <div class="container" data-aos="fade-up">
-          <div class="section-title">
-            <h2>Certifications</h2>
-          </div>
-
-          <ul class="timeline"></ul>
-        </div>
-      </section>
-      <!-- End certifications Section -->
-
-      <!-- ======= technologies Section ======= -->
-      <section id="technologies-used" class="clients">
-        <div class="container" data-aos="zoom-in">
-          <div class="section-title">
-            <h2>Technologies Used</h2>
-          </div>
-
-          <div class="row"></div>
-        </div>
-      </section>
-      <!-- End technology Section -->
-
-      <!-- Contact Section -->
-      <section id="contact" class="contact section-bg">
-        <div class="container" data-aos="fade-up">
-          <div class="section-title">
-            <h2>Contact</h2>
-          </div>
-
-          <div
-            class="row d-flex justify-content-center justify-content-lg-center"
-          >
-            <div class="col-lg-5">
-              <div class="info">
-                <div class="address">
-                  <i class="bi bi-geo-alt"></i>
-                  <h4>Location:</h4>
-                  <p>
-                    <a href="https://goo.gl/maps/PgoWr7MpubQkQuVPA">
-                      Montreal, QC (Canada)
-                    </a>
-                  </p>
-                </div>
-
-                <div class="email">
-                  <i class="bi bi-envelope"></i>
-                  <h4>Email:</h4>
-                  <p>
-                    <a href="mailto:grover82vinni@gmail.com">
-                      grover82vinni@gmail.com
-                    </a>
-                  </p>
-                </div>
-
-                <div class="phone">
-                  <i class="bi bi-phone"></i>
-                  <h4>Call:</h4>
-                  <p>
-                    <a href="tel:+15146901872"> +1 (514) 690 1872 </a>
-                  </p>
+              <div class="bento-lead-body">
+                <h3>Varun Grover</h3>
+                <p class="bento-tag">Project Manager · Developer · Designer</p>
+                <p>
+                  Results-driven professional focused on achieving success
+                  through adaptability, problem-solving, and a strong work
+                  ethic. I bring that same curiosity to the software I build:
+                  clean interfaces, sensible systems, and details that hold up.
+                </p>
+                <div class="bento-links">
+                  <a
+                    href="https://www.github.com/thevarungrovers"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="GitHub"
+                    ><i class="bi bi-github"></i
+                  ></a>
+                  <a
+                    href="https://www.linkedin.com/in/thevarungrovers/"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="LinkedIn"
+                    ><i class="bi bi-linkedin"></i
+                  ></a>
+                  <a
+                    href="https://www.codepen.io/in/thevarungrovers/"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="CodePen"
+                    ><i class="bi bi-code-slash"></i
+                  ></a>
                 </div>
               </div>
+            </article>
+
+            <article class="bento-card spotlight" data-reveal style="--d: 80ms">
+              <i class="bi bi-geo-alt bento-icon"></i>
+              <h4>Based in</h4>
+              <p>Montreal, Quebec &mdash; Canada</p>
+            </article>
+
+            <article
+              class="bento-card spotlight"
+              data-reveal
+              style="--d: 160ms"
+            >
+              <i class="bi bi-briefcase bento-icon"></i>
+              <h4>Currently</h4>
+              <p>Project Manager at Lufa Farms</p>
+            </article>
+
+            <article
+              class="bento-card spotlight"
+              data-reveal
+              style="--d: 240ms"
+            >
+              <i class="bi bi-mortarboard bento-icon"></i>
+              <h4>Studied</h4>
+              <p>IT Programmer-Analyst (AEC), LaSalle College</p>
+            </article>
+
+            <article
+              class="bento-card bento-cta spotlight"
+              data-reveal
+              style="--d: 320ms"
+            >
+              <h4>Have something in mind?</h4>
+              <p>I am always happy to talk about new projects.</p>
+              <a class="btn btn-primary btn-sm" href="#contact">
+                <i class="bi bi-send"></i><span>Say hello</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= Experience ======= -->
+      <section id="experience" class="section">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <span class="section-kicker">03 &mdash; Career</span>
+            <h2 class="section-title">Where I&rsquo;ve <em>Worked</em></h2>
+          </header>
+          <ul class="timeline" id="experience-timeline"></ul>
+        </div>
+      </section>
+
+      <!-- ======= Education ======= -->
+      <section id="education" class="section section-alt">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <span class="section-kicker">04 &mdash; Learning</span>
+            <h2 class="section-title"><em>Education</em></h2>
+          </header>
+          <ul class="timeline" id="education-timeline"></ul>
+        </div>
+      </section>
+
+      <!-- ======= Certifications ======= -->
+      <section id="certifications" class="section">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <span class="section-kicker">05 &mdash; Credentials</span>
+            <h2 class="section-title"><em>Certifications</em></h2>
+          </header>
+          <ul class="timeline" id="certifications-timeline"></ul>
+        </div>
+      </section>
+
+      <!-- ======= Technologies ======= -->
+      <section id="technologies-used" class="section section-alt">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <span class="section-kicker">06 &mdash; Toolbox</span>
+            <h2 class="section-title">Technologies <em>I Use</em></h2>
+            <p class="section-sub">The stack I reach for, day to day.</p>
+          </header>
+        </div>
+
+        <div class="marquee">
+          <div class="marquee-track" id="tech-track-1"></div>
+        </div>
+        <div class="marquee marquee-reverse">
+          <div class="marquee-track" id="tech-track-2"></div>
+        </div>
+      </section>
+
+      <!-- ======= Contact ======= -->
+      <section id="contact" class="section">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <span class="section-kicker">07 &mdash; Contact</span>
+            <h2 class="section-title">Let&rsquo;s <em>Talk</em></h2>
+            <p class="section-sub">
+              The fastest way to reach me is email &mdash; I usually reply
+              within a day.
+            </p>
+          </header>
+
+          <div class="contact-grid">
+            <a
+              class="contact-card spotlight"
+              href="https://goo.gl/maps/PgoWr7MpubQkQuVPA"
+              target="_blank"
+              rel="noopener"
+              data-reveal
+            >
+              <span class="contact-icon"><i class="bi bi-geo-alt"></i></span>
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Montreal, QC (Canada)</span>
+            </a>
+
+            <a
+              class="contact-card spotlight"
+              href="mailto:grover82vinni@gmail.com"
+              data-reveal
+              style="--d: 80ms"
+            >
+              <span class="contact-icon"><i class="bi bi-envelope"></i></span>
+              <span class="contact-label">Email</span>
+              <span class="contact-value">grover82vinni@gmail.com</span>
+            </a>
+
+            <a
+              class="contact-card spotlight"
+              href="tel:+15146901872"
+              data-reveal
+              style="--d: 160ms"
+            >
+              <span class="contact-icon"><i class="bi bi-telephone"></i></span>
+              <span class="contact-label">Call</span>
+              <span class="contact-value">+1 (514) 690 1872</span>
+            </a>
+          </div>
+
+          <div class="contact-cta spotlight" data-reveal style="--d: 240ms">
+            <h3>Ready to start something?</h3>
+            <p>Drop me a line and we can figure out the details together.</p>
+            <div class="contact-cta-actions">
+              <a class="btn btn-primary" href="mailto:grover82vinni@gmail.com">
+                <i class="bi bi-envelope"></i><span>Email me</span>
+              </a>
+              <button
+                class="btn btn-ghost"
+                id="copy-email"
+                type="button"
+                data-email="grover82vinni@gmail.com"
+              >
+                <i class="bi bi-clipboard"></i><span>Copy address</span>
+              </button>
             </div>
           </div>
         </div>
       </section>
-      <!-- End Contact Section -->
     </main>
     <!-- End #main -->
 
-    <!-- Footer-->
-    <footer class="footer py-4">
-      <div class="container">
-        <div class="row">
-          <div
-            class="col-lg-4 text-lg-start d-flex justify-content-center justify-content-lg-center"
-          >
-            Varun Grover <sub>&copy;</sub> &nbsp;<span id="current-year"></span>
-          </div>
-          <div
-            class="col-lg-4 my-3 my-lg-0 d-flex justify-content-center justify-content-lg-center"
-          >
-            <a
-              class="btn btn-dark btn-social mx-2"
-              href="https://www.github.com/thevarungrovers"
-              aria-label="GitHub"
-            >
-              <i class="fa-brands fa-github"></i>
-            </a>
-            <a
-              class="btn btn-dark btn-social mx-2"
-              href="https://www.linkedin.com/in/thevarungrovers/"
-              aria-label="LinkedIn"
-            >
-              <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a
-              class="btn btn-dark btn-social mx-2"
-              href="https://www.codepen.io/in/thevarungrovers/"
-              aria-label="Codepen"
-            >
-              <i class="fab fa-codepen"></i>
-            </a>
-          </div>
-          <div class="col-lg-4 text-lg-end">
-            <div
-              class="text-lg-start d-flex justify-content-center justify-content-lg-center"
-            >
-              Made with &nbsp;<span id="heart-footer"
-                ><a href="http://icons8.com">
-                  <img
-                    src="assets/img/footer/heart.gif"
-                    alt="heart" /></a></span
-              >&nbsp;using Bootstrap
-            </div>
+    <!-- ======= Footer ======= -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark">VG</span>
+          <div>
+            <strong>Varun Grover</strong>
+            <span>Montreal, QC · Canada</span>
           </div>
         </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#works">Works</a>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer-social">
+          <a
+            href="https://www.github.com/thevarungrovers"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+            ><i class="bi bi-github"></i
+          ></a>
+          <a
+            href="https://www.linkedin.com/in/thevarungrovers/"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+            ><i class="bi bi-linkedin"></i
+          ></a>
+          <a
+            href="https://www.codepen.io/in/thevarungrovers/"
+            target="_blank"
+            rel="noopener"
+            aria-label="CodePen"
+            ><i class="bi bi-code-slash"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>Varun Grover <sub>&copy;</sub> <span id="current-year"></span></p>
+        <p class="footer-made">
+          Made with
+          <span id="heart-footer"
+            ><a href="http://icons8.com" target="_blank" rel="noopener"
+              ><img src="assets/img/footer/heart.gif" alt="heart" /></a
+          ></span>
+          in Montreal
+        </p>
       </div>
     </footer>
     <!-- End Footer -->
 
-    <div id="preloader"></div>
+    <button
+      id="back-to-top"
+      class="back-to-top"
+      type="button"
+      aria-label="Back to top"
+    >
+      <i class="bi bi-arrow-up"></i>
+    </button>
 
-    <!-- custom JS files -->
-    <script src="assets/js/script.js"></script>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- Vendor JS Files -->
-    <script src="assets/vendor/aos/aos.js"></script>
-    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-    <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-
-    <!-- Template Main JS File -->
+    <!-- Scripts -->
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/script.js"></script>
   </body>
 </html>
