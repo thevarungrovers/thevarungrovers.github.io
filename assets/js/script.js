@@ -186,12 +186,15 @@
     const trackB = document.getElementById("tech-track-2");
     if (!trackA || !trackB) return;
 
-    const chip = (tech) => `
-      <span class="tech-chip">
-        <img src="${esc(tech.image_address)}" alt="${esc(
+    // --i staggers the idle bob so a row reads as a travelling wave.
+    const chip = (tech, i) => `
+      <span class="tech-chip" style="--i: ${i}">
+        <span class="tech-chip-inner">
+          <img src="${esc(tech.image_address)}" alt="${esc(
       tech.name
     )}" loading="lazy" />
-        <span>${esc(tech.name)}</span>
+          <span class="tech-chip-name">${esc(tech.name)}</span>
+        </span>
       </span>`;
 
     const split = Math.ceil(data.length / 2);
