@@ -193,6 +193,7 @@
 
 .portrait-badge {
   position: absolute;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -231,43 +232,53 @@
   }
 }
 
+/* Bubbles orbit the portrait. Each one starts at its own --a angle and
+   counter-rotates by the same amount, so the logo stays upright the whole
+   way round. --r is the orbit radius. */
 .float-chip {
+  /* Track the portrait's own size so the bubbles always clear its edge. */
+  --r: calc(min(380px, 76vw) / 2 + 30px);
   position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 56px;
   height: 56px;
+  margin: -28px 0 0 -28px;
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--surface-solid);
   box-shadow: var(--shadow-md);
-  transition: transform 0.4s var(--ease);
+  animation: orbit 26s linear infinite;
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(var(--a)) translateX(var(--r))
+      rotate(calc(-1 * var(--a)));
+  }
+  to {
+    transform: rotate(calc(var(--a) + 360deg)) translateX(var(--r))
+      rotate(calc(-1 * var(--a) - 360deg));
+  }
+}
+
+/* Hover lives on the image so it cannot fight the orbit transform. */
+.float-chip:hover {
+  animation-play-state: paused;
 }
 
 .float-chip img {
   width: 30px;
   height: 30px;
   object-fit: contain;
+  transition: transform 0.4s var(--ease);
 }
 
-.float-chip:hover {
-  transform: scale(1.12) rotate(-6deg);
-}
-
-.chip-1 {
-  top: 4%;
-  right: 6%;
-  animation: badge-float 5.5s ease-in-out infinite alternate;
-}
-.chip-2 {
-  bottom: 6%;
-  left: 2%;
-  animation: badge-float 7s ease-in-out infinite alternate-reverse;
-}
-.chip-3 {
-  top: 48%;
-  right: -4%;
-  animation: badge-float 6s ease-in-out infinite alternate;
+.float-chip:hover img {
+  transform: scale(1.18) rotate(-8deg);
 }
 
 /* ---------- Scroll cue ---------- */
@@ -336,6 +347,7 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 991px) {
   #hero {
+    padding-top: calc(var(--header-h) + 58px);
     padding-bottom: 96px;
   }
 
@@ -387,8 +399,10 @@
   }
 
   .float-chip {
+    --r: calc(min(280px, 72vw) / 2 + 26px);
     width: 46px;
     height: 46px;
+    margin: -23px 0 0 -23px;
     border-radius: 14px;
   }
 
@@ -400,5 +414,22 @@
   .hero-cta .btn {
     flex: 1 1 100%;
     justify-content: center;
+  }
+}
+
+/* Without this the orbit keyframe is neutralised and every bubble collapses
+   onto the portrait's centre; they need their resting angle spelled out. */
+@media (prefers-reduced-motion: reduce) {
+  .float-chip {
+    animation: none;
+    transform: rotate(var(--a)) translateX(var(--r))
+      rotate(calc(-1 * var(--a)));
+  }
+
+  .portrait,
+  .portrait-ring,
+  .hero-visual,
+  .portrait-badge {
+    animation: none;
   }
 }
