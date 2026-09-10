@@ -188,7 +188,14 @@
     const words = ["developer", "designer", "problem solver", "project manager"];
 
     if (reducedMotion) {
+      // Still cycle the role, but swap whole words instead of animating
+      // characters — the motion is what gets reduced, not the content.
+      let wordIndex = 0;
       typeTarget.textContent = words[0];
+      window.setInterval(() => {
+        wordIndex = (wordIndex + 1) % words.length;
+        typeTarget.textContent = words[wordIndex];
+      }, 2600);
     } else {
       let wordIndex = 0;
       let charIndex = 0;
