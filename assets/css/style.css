@@ -602,18 +602,6 @@ h6 {
     display: inline-flex;
   }
 
-  .nav-cv span {
-    display: none;
-  }
-
-  .nav-cv {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    justify-content: center;
-    border-radius: 50%;
-  }
-
   .nav {
     position: fixed;
     inset: 0 0 0 auto;
