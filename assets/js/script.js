@@ -190,9 +190,7 @@
     const chip = (tech, i) => `
       <span class="tech-chip" style="--i: ${i}">
         <span class="tech-chip-inner">
-          <img src="${esc(tech.image_address)}" alt="${esc(
-      tech.name
-    )}" loading="lazy" />
+          ${tech.image_address ? `<img src="${esc(tech.image_address)}" alt="" loading="lazy" />` : ""}
           <span class="tech-chip-name">${esc(tech.name)}</span>
         </span>
       </span>`;
@@ -219,9 +217,9 @@
         let copies = Math.ceil((viewport + 200) / pass);
         copies = Math.min(Math.max(copies, 2), 12);
 
-        const half = markup.repeat(copies);
         // Two identical halves, so translateX(-50%) loops seamlessly.
-        track.innerHTML = half + half;
+        track.innerHTML = markup +
+          `<span class="tech-chip-repeats" aria-hidden="true">${markup.repeat(copies * 2 - 1)}</span>`;
       });
     }
 
@@ -241,7 +239,7 @@
     const stats = [
       { value: counts.roles, label: "Roles held" },
       { value: counts.projects, label: "Projects built" },
-      { value: counts.technologies, label: "Technologies" },
+      { value: counts.technologies, label: "Technical skills" },
     ];
 
     list.innerHTML = stats
