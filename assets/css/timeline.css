@@ -1,171 +1,233 @@
-
+/*--------------------------------------------------------------
+# Timeline (experience / education / certifications)
+--------------------------------------------------------------*/
 .timeline {
-		position: relative;
-		padding: 0;
-		list-style: none;
-	}
-	.timeline:before {
-		position: absolute;
-		top: 0;
-		bottom: 0;
-		left: 40px;
-		width: 2px;
-		margin-left: -1.5px;
-		content: "";
-		background-color: #e9ecef;
-	}
-	.timeline > li {
-		position: relative;
-		min-height: 50px;
-		margin-bottom: 50px;
-	}
-	.timeline > li:after, .timeline > li:before {
-		display: table;
-		content: " ";
-	}
-	.timeline > li:after {
-		clear: both;
-	}
-	.timeline > li .timeline-panel {
-		position: relative;
-		float: right;
-		width: 100%;
-		padding: 0 20px 0 100px;
-		text-align: left;
-	}
-	.timeline > li .timeline-panel:before {
-		right: auto;
-		left: -15px;
-		border-right-width: 15px;
-		border-left-width: 0;
-	}
-	.timeline > li .timeline-panel:after {
-		right: auto;
-		left: -14px;
-		border-right-width: 14px;
-		border-left-width: 0;
-	}
-	.timeline > li .timeline-image {
-		position: absolute;
-		z-index: 100;
-		left: 0;
-		width: 80px;
-		height: 80px;
-		margin-left: 0;
-		text-align: center;
-		color: white;
-		border: 7px solid #e9ecef;
-		border-radius: 100%;
-	}
-	.timeline > li .timeline-image h4, .timeline > li .timeline-image .h4 {
-		font-size: 10px;
-		line-height: 14px;
-		margin-top: 12px;
-	}
-	.timeline > li.timeline-inverted > .timeline-panel {
-		float: right;
-		padding: 0 20px 0 100px;
-		text-align: left;
-	}
-	.timeline > li.timeline-inverted > .timeline-panel:before {
-		right: auto;
-		left: -15px;
-		border-right-width: 15px;
-		border-left-width: 0;
-	}
-	.timeline > li.timeline-inverted > .timeline-panel:after {
-		right: auto;
-		left: -14px;
-		border-right-width: 14px;
-		border-left-width: 0;
-	}
-	.timeline > li:last-child {
-		margin-bottom: 0;
-	}
-	.timeline .timeline-heading h4, .timeline .timeline-heading .h4 {
-		margin-top: 0;
-		color: inherit;
-	}
-	.timeline .timeline-heading h4.subheading, .timeline .timeline-heading .subheading.h4 {
-		text-transform: none;
-	}
-	.timeline .timeline-body > ul,
-	.timeline .timeline-body > p {
-		margin-bottom: 0;
-	}
+  position: relative;
+  display: grid;
+  gap: 34px;
+  margin: 0 auto;
+  max-width: 1000px;
+}
 
-	.experience-company-name a, .education-institution-name a, .certificate-issuer-name a{
-		color: inherit;
-	}
-	
-	@media (min-width: 768px) {
-		.timeline:before {
-			left: 50%;
-		}
-		.timeline > li {
-			min-height: 100px;
-			margin-bottom: 100px;
-		}
-		.timeline > li .timeline-panel {
-			float: left;
-			width: 41%;
-			padding: 0 20px 20px 30px;
-			text-align: right;
-		}
-		.timeline > li .timeline-image {
-			left: 50%;
-			width: 100px;
-			height: 100px;
-			margin-left: -50px;
-		}
-		.timeline > li .timeline-image h4, .timeline > li .timeline-image .h4 {
-			font-size: 13px;
-			line-height: 18px;
-			margin-top: 16px;
-		}
-		.timeline > li.timeline-inverted > .timeline-panel {
-			float: right;
-			padding: 0 30px 20px 20px;
-			text-align: left;
-		}
-	}
-	@media (min-width: 992px) {
-		.timeline > li {
-			min-height: 150px;
-		}
-		.timeline > li .timeline-panel {
-			padding: 0 20px 20px;
-		}
-		.timeline > li .timeline-image {
-			width: 150px;
-			height: 150px;
-			margin-left: -75px;
-		}
-		.timeline > li .timeline-image h4, .timeline > li .timeline-image .h4 {
-			font-size: 18px;
-			line-height: 26px;
-			margin-top: 30px;
-		}
-		.timeline > li.timeline-inverted > .timeline-panel {
-			padding: 0 20px 20px;
-		}
-	}
-	@media (min-width: 1200px) {
-		.timeline > li {
-			min-height: 170px;
-		}
-		.timeline > li .timeline-panel {
-			padding: 0 20px 20px 100px;
-		}
-		.timeline > li .timeline-image {
-			width: 170px;
-			height: 170px;
-			margin-left: -85px;
-		}
-		.timeline > li .timeline-image h4, .timeline > li .timeline-image .h4 {
-			margin-top: 40px;
-		}
-		.timeline > li.timeline-inverted > .timeline-panel {
-			padding: 0 100px 20px 20px;
-		}
-	}
+/* the rail */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 27px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--border-strong) 8%,
+    var(--border-strong) 92%,
+    transparent
+  );
+}
+
+.tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* ---------- Node ---------- */
+.tl-node {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.tl-node img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.tl-item:hover .tl-node {
+  transform: scale(1.08);
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+/* ---------- Card ---------- */
+.tl-card {
+  position: relative;
+  padding: 22px 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.tl-item:hover .tl-card {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.tl-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: var(--accent-soft);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.tl-date.is-current {
+  background: rgba(34, 197, 94, 0.14);
+  color: #16a34a;
+}
+
+:root[data-theme="dark"] .tl-date.is-current {
+  color: #4ade80;
+}
+
+.tl-date .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tl-date.is-current .dot {
+  animation: tl-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes tl-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.tl-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.tl-org {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.tl-org i {
+  font-size: 12px;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+a.tl-org:hover {
+  color: var(--accent);
+}
+
+a.tl-org:hover i {
+  opacity: 1;
+  transform: none;
+}
+
+.tl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tl-meta li {
+  padding: 4px 11px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+}
+
+/* ---------- Desktop: centred, alternating ---------- */
+@media (min-width: 860px) {
+  .timeline {
+    gap: 12px;
+  }
+
+  .timeline::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .tl-item {
+    grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr);
+    gap: 0;
+    align-items: center;
+  }
+
+  .tl-node {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: 64px;
+    height: 64px;
+  }
+
+  .tl-card {
+    grid-column: 3;
+    grid-row: 1;
+    margin: 18px 0;
+  }
+
+  .tl-item:nth-child(odd) .tl-card {
+    grid-column: 1;
+    text-align: right;
+  }
+
+  .tl-item:nth-child(odd) .tl-meta {
+    justify-content: flex-end;
+  }
+
+  /* connector from rail to card */
+  .tl-card::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -20px;
+    width: 20px;
+    height: 1px;
+    background: var(--border-strong);
+  }
+
+  .tl-item:nth-child(odd) .tl-card::before {
+    left: auto;
+    right: -20px;
+  }
+}

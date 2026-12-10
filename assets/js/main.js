@@ -1,258 +1,268 @@
 /**
-* Template Name: Arsha
-* Updated: Sep 18 2023 with Bootstrap v5.3.2
-* Template URL: https://bootstrapmade.com/arsha-free-bootstrap-html-template-corporate/
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-(function() {
+ * Varun Grover — portfolio
+ * UI layer: navigation, scroll chrome, reveal animations, micro-interactions.
+ * No third-party dependencies.
+ */
+(function () {
   "use strict";
 
-  /**
-   * Easy selector helper function
-   */
-  const select = (el, all = false) => {
-    el = el.trim()
-    if (all) {
-      return [...document.querySelectorAll(el)]
-    } else {
-      return document.querySelector(el)
-    }
-  }
+  const $ = (sel, ctx) => (ctx || document).querySelector(sel);
+  const $$ = (sel, ctx) => [...(ctx || document).querySelectorAll(sel)];
 
-  /**
-   * Easy event listener function
-   */
-  const on = (type, el, listener, all = false) => {
-    let selectEl = select(el, all)
-    if (selectEl) {
-      if (all) {
-        selectEl.forEach(e => e.addEventListener(type, listener))
-      } else {
-        selectEl.addEventListener(type, listener)
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  /* ---------------------------------------------------------------
+   * Reveal on scroll.
+   *
+   * Deliberately plain: a geometry check driven by the scroll handler,
+   * rather than IntersectionObserver. The hidden state is opt-in via the
+   * .js-reveal class below, so a script failure can never leave the page
+   * blank, and the check runs on any browser.
+   * ------------------------------------------------------------- */
+  let pending = [];
+
+  function revealInView() {
+    if (!pending.length) return;
+    const limit = window.innerHeight * 0.92;
+    pending = pending.filter((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < limit && rect.bottom > 0) {
+        el.classList.add("is-visible");
+        return false;
       }
-    }
+      return true;
+    });
   }
 
-  /**
-   * Easy on scroll event listener 
-   */
-  const onscroll = (el, listener) => {
-    el.addEventListener('scroll', listener)
+  function registerReveals(root) {
+    if (reducedMotion) {
+      $$("[data-reveal]:not(.is-visible)", root).forEach((el) =>
+        el.classList.add("is-visible")
+      );
+      return;
+    }
+    pending = pending.concat($$("[data-reveal]:not(.is-visible)", root));
+    revealInView();
   }
 
-  /**
-   * Navbar links active state on scroll
-   */
-  let navbarlinks = select('#navbar .scrollto', true)
-  const navbarlinksActive = () => {
-    let position = window.scrollY + 200
-    navbarlinks.forEach(navbarlink => {
-      if (!navbarlink.hash) return
-      let section = select(navbarlink.hash)
-      if (!section) return
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        navbarlink.classList.add('active')
-      } else {
-        navbarlink.classList.remove('active')
-      }
-    })
-  }
-  window.addEventListener('load', navbarlinksActive)
-  onscroll(document, navbarlinksActive)
-
-  /**
-   * Scrolls to an element with header offset
-   */
-  const scrollto = (el) => {
-    let header = select('#header')
-    let offset = header.offsetHeight
-
-    let elementPos = select(el).offsetTop
-    window.scrollTo({
-      top: elementPos - offset,
-      behavior: 'smooth'
-    })
+  if (!reducedMotion) {
+    document.documentElement.classList.add("js-reveal");
   }
 
-  /**
-   * Toggle .header-scrolled class to #header when page is scrolled
-   */
-  let selectHeader = select('#header')
-  if (selectHeader) {
-    const headerScrolled = () => {
-      if (window.scrollY > 100) {
-        selectHeader.classList.add('header-scrolled')
-      } else {
-        selectHeader.classList.remove('header-scrolled')
-      }
-    }
-    window.addEventListener('load', headerScrolled)
-    onscroll(document, headerScrolled)
-  }
+  window.PortfolioUI = { reveal: registerReveals };
 
-  /**
-   * Back to top button
-   */
-  let backtotop = select('.back-to-top')
-  if (backtotop) {
-    const toggleBacktotop = () => {
-      if (window.scrollY > 100) {
-        backtotop.classList.add('active')
-      } else {
-        backtotop.classList.remove('active')
-      }
-    }
-    window.addEventListener('load', toggleBacktotop)
-    onscroll(document, toggleBacktotop)
-  }
-
-  /**
-   * Mobile nav toggle
-   */
-  on('click', '.mobile-nav-toggle', function(e) {
-    select('#navbar').classList.toggle('navbar-mobile')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
-  })
-
-  /**
-   * Mobile nav dropdowns activate
-   */
-  on('click', '.navbar .dropdown > a', function(e) {
-    if (select('#navbar').classList.contains('navbar-mobile')) {
-      e.preventDefault()
-      this.nextElementSibling.classList.toggle('dropdown-active')
-    }
-  }, true)
-
-  /**
-   * Scrool with ofset on links with a class name .scrollto
-   */
-  on('click', '.scrollto', function(e) {
-    if (select(this.hash)) {
-      e.preventDefault()
-
-      let navbar = select('#navbar')
-      if (navbar.classList.contains('navbar-mobile')) {
-        navbar.classList.remove('navbar-mobile')
-        let navbarToggle = select('.mobile-nav-toggle')
-        navbarToggle.classList.toggle('bi-list')
-        navbarToggle.classList.toggle('bi-x')
-      }
-      scrollto(this.hash)
-    }
-  }, true)
-
-  /**
-   * Scroll with ofset on page load with hash links in the url
-   */
-  window.addEventListener('load', () => {
-    if (window.location.hash) {
-      if (select(window.location.hash)) {
-        scrollto(window.location.hash)
-      }
-    }
-  });
-
-  /**
+  /* ---------------------------------------------------------------
    * Preloader
-   */
-  let preloader = select('#preloader');
+   * ------------------------------------------------------------- */
+  const preloader = $("#preloader");
   if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove()
+    const hide = () => {
+      preloader.classList.add("done");
+      window.setTimeout(() => preloader.remove(), 600);
+    };
+    window.addEventListener("load", hide);
+    // Safety net: never trap the page behind a stalled asset.
+    window.setTimeout(hide, 3500);
+  }
+
+  /* ---------------------------------------------------------------
+   * Scroll chrome: header state, progress bar, back-to-top, active link
+   * ------------------------------------------------------------- */
+  const header = $("#header");
+  const progressBar = $("#scroll-bar");
+  const backToTop = $("#back-to-top");
+  const navLinks = $$(".nav-link");
+  const sections = navLinks
+    .map((link) => $(link.getAttribute("href")))
+    .filter(Boolean);
+
+  let ticking = false;
+
+  function onScroll() {
+    ticking = false;
+
+    const y = window.scrollY;
+
+    if (header) header.classList.toggle("scrolled", y > 24);
+    if (backToTop) backToTop.classList.toggle("visible", y > 500);
+
+    if (progressBar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+    }
+
+    // Highlight the section currently under the header.
+    const probe = y + (header ? header.offsetHeight : 0) + 140;
+    let current = null;
+    sections.forEach((section) => {
+      if (section.offsetTop <= probe) current = section.id;
     });
+    navLinks.forEach((link) => {
+      link.classList.toggle(
+        "active",
+        current !== null && link.getAttribute("href") === "#" + current
+      );
+    });
+
+    revealInView();
   }
 
-  /**
-   * Initiate  glightbox 
-   */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
-
-  /**
-   * Skills animation
-   */
-  let skilsContent = select('.skills-content');
-  if (skilsContent) {
-    new Waypoint({
-      element: skilsContent,
-      offset: '80%',
-      handler: function(direction) {
-        let progress = select('.progress .progress-bar', true);
-        progress.forEach((el) => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%'
-        });
-      }
-    })
+  function queueScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.setTimeout(onScroll, 16);
   }
 
-  /**
-   * Porfolio isotope and filter
-   */
-  window.addEventListener('load', () => {
-    let portfolioContainer = select('.portfolio-container');
-    if (portfolioContainer) {
-      let portfolioIsotope = new Isotope(portfolioContainer, {
-        itemSelector: '.portfolio-item'
+  window.addEventListener("scroll", queueScroll, { passive: true });
+  window.addEventListener("resize", queueScroll, { passive: true });
+  window.addEventListener("load", onScroll);
+  onScroll();
+
+  if (backToTop) {
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion ? "auto" : "smooth",
       });
-
-      let portfolioFilters = select('#portfolio-flters li', true);
-
-      on('click', '#portfolio-flters li', function(e) {
-        e.preventDefault();
-        portfolioFilters.forEach(function(el) {
-          el.classList.remove('filter-active');
-        });
-        this.classList.add('filter-active');
-
-        portfolioIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        portfolioIsotope.on('arrangeComplete', function() {
-          AOS.refresh()
-        });
-      }, true);
-    }
-
-  });
-
-  /**
-   * Initiate portfolio lightbox 
-   */
-  const portfolioLightbox = GLightbox({
-    selector: '.portfolio-lightbox'
-  });
-
-  /**
-   * Portfolio details slider
-   */
-  new Swiper('.portfolio-details-slider', {
-    speed: 400,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    }
-  });
-
-  /**
-   * Animation on scroll
-   */
-  window.addEventListener('load', () => {
-    AOS.init({
-      duration: 1000,
-      easing: "ease-in-out",
-      once: true,
-      mirror: false
     });
-  });
+  }
 
-})()
+  /* ---------------------------------------------------------------
+   * Mobile navigation
+   * ------------------------------------------------------------- */
+  const navToggle = $("#nav-toggle");
+  const navbar = $("#navbar");
+
+  if (navToggle && navbar) {
+    const scrim = document.createElement("div");
+    scrim.className = "nav-scrim";
+    document.body.appendChild(scrim);
+
+    const setMenu = (open) => {
+      document.body.classList.toggle("nav-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      navToggle.innerHTML = open
+        ? '<i class="bi bi-x-lg"></i>'
+        : '<i class="bi bi-list"></i>';
+    };
+
+    navToggle.addEventListener("click", () =>
+      setMenu(!document.body.classList.contains("nav-open"))
+    );
+    scrim.addEventListener("click", () => setMenu(false));
+    navLinks.forEach((link) =>
+      link.addEventListener("click", () => setMenu(false))
+    );
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.body.classList.contains("nav-open")) {
+        setMenu(false);
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------
+   * Pointer spotlight on cards (delegated, so it covers rendered content)
+   * ------------------------------------------------------------- */
+  if (!reducedMotion && window.matchMedia("(hover: hover)").matches) {
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        const card = e.target.closest && e.target.closest(".spotlight");
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", e.clientX - rect.left + "px");
+        card.style.setProperty("--my", e.clientY - rect.top + "px");
+      },
+      { passive: true }
+    );
+  }
+
+  /* ---------------------------------------------------------------
+   * Hero typewriter
+   * ------------------------------------------------------------- */
+  const typeTarget = $("#typewriter-text");
+  if (typeTarget) {
+    const words = ["developer", "designer", "problem solver", "project manager"];
+
+    if (reducedMotion) {
+      // Still cycle the role, but swap whole words instead of animating
+      // characters — the motion is what gets reduced, not the content.
+      let wordIndex = 0;
+      typeTarget.textContent = words[0];
+      window.setInterval(() => {
+        wordIndex = (wordIndex + 1) % words.length;
+        typeTarget.textContent = words[wordIndex];
+      }, 2600);
+    } else {
+      let wordIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+
+      const tick = () => {
+        const word = words[wordIndex];
+        charIndex += deleting ? -1 : 1;
+        typeTarget.textContent = word.slice(0, charIndex);
+
+        let delay = deleting ? 45 : 95;
+
+        if (!deleting && charIndex === word.length) {
+          delay = 1800;
+          deleting = true;
+        } else if (deleting && charIndex === 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+          delay = 320;
+        }
+
+        window.setTimeout(tick, delay);
+      };
+
+      window.setTimeout(tick, 600);
+    }
+  }
+
+  /* ---------------------------------------------------------------
+   * Toast + copy-to-clipboard
+   * ------------------------------------------------------------- */
+  const toast = $("#toast");
+  let toastTimer;
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(
+      () => toast.classList.remove("visible"),
+      2200
+    );
+  }
+
+  const copyBtn = $("#copy-email");
+  if (copyBtn && navigator.clipboard) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(copyBtn.dataset.email);
+        copyBtn.innerHTML =
+          '<i class="bi bi-clipboard-check"></i><span>Copied</span>';
+        showToast("Email address copied to clipboard");
+        window.setTimeout(() => {
+          copyBtn.innerHTML =
+            '<i class="bi bi-clipboard"></i><span>Copy address</span>';
+        }, 2200);
+      } catch (err) {
+        showToast("Could not copy — grover82vinni@gmail.com");
+      }
+    });
+  } else if (copyBtn) {
+    copyBtn.remove();
+  }
+
+  /* ---------------------------------------------------------------
+   * Kick off reveals for the static markup
+   * ------------------------------------------------------------- */
+  registerReveals(document);
+})();

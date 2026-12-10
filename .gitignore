@@ -1,0 +1,20 @@
+# Claude Code
+.claude/
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor scratch files
+*.swp
+*.swo
+*~
