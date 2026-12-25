@@ -13,112 +13,109 @@
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  /* ---------------------------------------------------------------
-   * Reveal on scroll.
-   *
-   * Deliberately plain: a geometry check driven by the scroll handler,
-   * rather than IntersectionObserver. The hidden state is opt-in via the
-   * .js-reveal class below, so a script failure can never leave the page
-   * blank, and the check runs on any browser.
-   * ------------------------------------------------------------- */
-  let pending = [];
+  const canObserve = typeof IntersectionObserver === "function";
+  const revealObserver = !reducedMotion && canObserve
+    ? new IntersectionObserver((entries, observer) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) {
+            target.classList.add("is-visible");
+            observer.unobserve(target);
+          } else {
+            target.classList.add("reveal-pending");
+          }
+        });
+      })
+    : null;
 
-  function revealInView() {
-    if (!pending.length) return;
-    const limit = window.innerHeight * 0.92;
-    pending = pending.filter((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < limit && rect.bottom > 0) {
-        el.classList.add("is-visible");
-        return false;
-      }
-      return true;
-    });
-  }
-
-  function registerReveals(root) {
-    if (reducedMotion) {
+  window.PortfolioUI = {
+    reveal(root) {
+      if (!revealObserver) return;
       $$("[data-reveal]:not(.is-visible)", root).forEach((el) =>
-        el.classList.add("is-visible")
+        revealObserver.observe(el)
       );
-      return;
-    }
-    pending = pending.concat($$("[data-reveal]:not(.is-visible)", root));
-    revealInView();
+    },
+  };
+
+  if (!reducedMotion && canObserve) {
+    const motionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) =>
+        target.classList.toggle("motion-paused", !isIntersecting)
+      );
+    });
+    $$("#hero, #technologies-used, .footer").forEach((section) =>
+      motionObserver.observe(section)
+    );
   }
 
-  if (!reducedMotion) {
-    document.documentElement.classList.add("js-reveal");
-  }
-
-  window.PortfolioUI = { reveal: registerReveals };
-
-  /* ---------------------------------------------------------------
-   * Preloader
-   * ------------------------------------------------------------- */
-  const preloader = $("#preloader");
-  if (preloader) {
-    const hide = () => {
-      preloader.classList.add("done");
-      window.setTimeout(() => preloader.remove(), 600);
-    };
-    window.addEventListener("load", hide);
-    // Safety net: never trap the page behind a stalled asset.
-    window.setTimeout(hide, 3500);
-  }
-
-  /* ---------------------------------------------------------------
-   * Scroll chrome: header state, progress bar, back-to-top, active link
-   * ------------------------------------------------------------- */
+  /* Scroll progress and section highlighting */
   const header = $("#header");
   const progressBar = $("#scroll-bar");
   const backToTop = $("#back-to-top");
   const navLinks = $$(".nav-link");
-  const sections = navLinks
-    .map((link) => $(link.getAttribute("href")))
-    .filter(Boolean);
+  const sections = navLinks.map((link) => $(link.hash));
+  let sectionTops = [];
+  let headerHeight = 0;
+  let scrollRange = 0;
+  let activeLink = null;
+  let scrolled = false;
+  let showBackToTop = false;
+  let measure = true;
+  let frame = 0;
 
-  let ticking = false;
-
-  function onScroll() {
-    ticking = false;
-
+  function updateScroll() {
+    frame = 0;
     const y = window.scrollY;
-
-    if (header) header.classList.toggle("scrolled", y > 24);
-    if (backToTop) backToTop.classList.toggle("visible", y > 500);
-
-    if (progressBar) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+    if (measure) {
+      headerHeight = header.offsetHeight;
+      scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+      sectionTops = sections.map((section) => section.getBoundingClientRect().top + y);
+      measure = false;
     }
 
-    // Highlight the section currently under the header.
-    const probe = y + (header ? header.offsetHeight : 0) + 140;
+    const probe = y + headerHeight + 140;
     let current = null;
-    sections.forEach((section) => {
-      if (section.offsetTop <= probe) current = section.id;
-    });
-    navLinks.forEach((link) => {
-      link.classList.toggle(
-        "active",
-        current !== null && link.getAttribute("href") === "#" + current
-      );
-    });
+    for (let i = 0; i < sectionTops.length && sectionTops[i] <= probe; i++) {
+      current = navLinks[i];
+    }
 
-    revealInView();
+    if (scrolled !== (y > 24)) {
+      scrolled = y > 24;
+      header.classList.toggle("scrolled", scrolled);
+    }
+    if (showBackToTop !== (y > 500)) {
+      showBackToTop = y > 500;
+      backToTop.classList.toggle("visible", showBackToTop);
+    }
+    const progress = scrollRange > 0
+      ? Math.min(1, Math.max(0, y / scrollRange))
+      : 0;
+    progressBar.style.transform = "scaleX(" + progress + ")";
+
+    if (activeLink !== current) {
+      activeLink?.classList.remove("active");
+      activeLink?.removeAttribute("aria-current");
+      current?.classList.add("active");
+      current?.setAttribute("aria-current", "location");
+      activeLink = current;
+    }
   }
 
   function queueScroll() {
-    if (ticking) return;
-    ticking = true;
-    window.setTimeout(onScroll, 16);
+    if (!frame) frame = window.requestAnimationFrame(updateScroll);
+  }
+
+  function refreshScroll() {
+    measure = true;
+    queueScroll();
   }
 
   window.addEventListener("scroll", queueScroll, { passive: true });
-  window.addEventListener("resize", queueScroll, { passive: true });
-  window.addEventListener("load", onScroll);
-  onScroll();
+  window.addEventListener("resize", refreshScroll, { passive: true });
+  const layoutObserver = new ResizeObserver(refreshScroll);
+  [document.body, header, $("#hero"), ...sections].forEach((el) =>
+    layoutObserver.observe(el)
+  );
+  queueScroll();
 
   if (backToTop) {
     backToTop.addEventListener("click", () => {
@@ -203,40 +200,42 @@
   if (typeTarget) {
     const words = ["developer", "designer", "problem solver", "project manager"];
 
-    if (reducedMotion) {
-      // Still cycle the role, but swap whole words instead of animating
-      // characters — the motion is what gets reduced, not the content.
-      let wordIndex = 0;
-      typeTarget.textContent = words[0];
-      window.setInterval(() => {
+    let wordIndex = 0;
+    let charIndex = words[0].length;
+    let deleting = true;
+    let timer;
+
+    const tick = () => {
+      if (reducedMotion) {
         wordIndex = (wordIndex + 1) % words.length;
         typeTarget.textContent = words[wordIndex];
-      }, 2600);
-    } else {
-      let wordIndex = 0;
-      let charIndex = 0;
-      let deleting = false;
+        timer = window.setTimeout(tick, 2600);
+        return;
+      }
 
-      const tick = () => {
-        const word = words[wordIndex];
-        charIndex += deleting ? -1 : 1;
-        typeTarget.textContent = word.slice(0, charIndex);
+      const word = words[wordIndex];
+      charIndex += deleting ? -1 : 1;
+      typeTarget.textContent = word.slice(0, charIndex);
+      let delay = deleting ? 45 : 95;
 
-        let delay = deleting ? 45 : 95;
+      if (!deleting && charIndex === word.length) {
+        delay = 1800;
+        deleting = true;
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        delay = 320;
+      }
 
-        if (!deleting && charIndex === word.length) {
-          delay = 1800;
-          deleting = true;
-        } else if (deleting && charIndex === 0) {
-          deleting = false;
-          wordIndex = (wordIndex + 1) % words.length;
-          delay = 320;
-        }
+      timer = window.setTimeout(tick, delay);
+    };
 
-        window.setTimeout(tick, delay);
-      };
-
-      window.setTimeout(tick, 600);
+    if (canObserve) {
+      const observer = new IntersectionObserver(([entry]) => {
+        window.clearTimeout(timer);
+        if (entry.isIntersecting) timer = window.setTimeout(tick, 1800);
+      });
+      observer.observe(typeTarget.parentElement);
     }
   }
 
@@ -280,5 +279,5 @@
   /* ---------------------------------------------------------------
    * Kick off reveals for the static markup
    * ------------------------------------------------------------- */
-  registerReveals(document);
+  window.PortfolioUI.reveal(document);
 })();

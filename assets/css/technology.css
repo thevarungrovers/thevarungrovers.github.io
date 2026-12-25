@@ -30,7 +30,6 @@
   padding-right: 18px;
   width: max-content;
   animation: marquee-scroll 38s linear infinite;
-  will-change: transform;
 }
 
 .marquee-reverse .marquee-track {
@@ -58,28 +57,10 @@
 
 /*--------------------------------------------------------------
 # Chip
-# Two layers on purpose: the outer element carries the idle bob so
-# the inner element is free to own the hover transform.
 --------------------------------------------------------------*/
 .tech-chip {
   flex: none;
   display: block;
-  animation: chip-bob 4.6s var(--ease) infinite alternate;
-  animation-delay: calc(var(--i, 0) * -0.38s);
-}
-
-/* Staggered phase turns the row into a slow travelling wave. */
-@keyframes chip-bob {
-  from {
-    transform: translateY(6px);
-  }
-  to {
-    transform: translateY(-6px);
-  }
-}
-
-.tech-chip:hover {
-  animation-play-state: paused;
 }
 
 .tech-chip-inner {
@@ -91,8 +72,6 @@
   border: 1px solid var(--border);
   border-radius: 100px;
   background: var(--surface);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   transition: transform 0.4s var(--ease), border-color 0.4s var(--ease),
@@ -199,8 +178,7 @@
     display: none;
   }
 
-  .marquee-track,
-  .tech-chip {
+  .marquee-track {
     animation: none;
   }
 
