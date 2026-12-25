@@ -133,35 +133,51 @@
    * Mobile navigation
    * ------------------------------------------------------------- */
   const navToggle = $("#nav-toggle");
-  const navbar = $("#navbar");
+  const navScrim = $(".nav-scrim");
+  const mobileNav = window.matchMedia("(max-width: 991px)");
+  const root = document.documentElement;
+  const menuIsOpen = () => root.classList.contains("nav-open");
 
-  if (navToggle && navbar) {
-    const scrim = document.createElement("div");
-    scrim.className = "nav-scrim";
-    document.body.appendChild(scrim);
-
-    const setMenu = (open) => {
-      document.body.classList.toggle("nav-open", open);
-      navToggle.setAttribute("aria-expanded", String(open));
-      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      navToggle.innerHTML = open
-        ? '<i class="bi bi-x-lg"></i>'
-        : '<i class="bi bi-list"></i>';
-    };
-
-    navToggle.addEventListener("click", () =>
-      setMenu(!document.body.classList.contains("nav-open"))
-    );
-    scrim.addEventListener("click", () => setMenu(false));
-    navLinks.forEach((link) =>
-      link.addEventListener("click", () => setMenu(false))
-    );
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && document.body.classList.contains("nav-open")) {
-        setMenu(false);
-      }
-    });
+  function setMenu(open) {
+    root.classList.toggle("nav-open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    $("i", navToggle).className = open ? "bi bi-x-lg" : "bi bi-list";
   }
+
+  function dismissMenu() {
+    setMenu(false);
+    navToggle.focus({ preventScroll: true });
+  }
+
+  navToggle.addEventListener("click", () => {
+    if (menuIsOpen()) {
+      dismissMenu();
+    } else {
+      setMenu(true);
+      navLinks[0].focus({ preventScroll: true });
+    }
+  });
+  navScrim.addEventListener("click", dismissMenu);
+  navLinks.forEach((link, index) => {
+    link.addEventListener("click", () => {
+      if (!menuIsOpen()) return;
+      setMenu(false);
+      sections[index].focus({ preventScroll: true });
+    });
+  });
+  $(".brand", header).addEventListener("click", () => setMenu(false));
+  header.addEventListener("focusout", (event) => {
+    if (menuIsOpen() && event.relatedTarget && !header.contains(event.relatedTarget)) {
+      setMenu(false);
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuIsOpen()) dismissMenu();
+  });
+  mobileNav.addEventListener("change", ({ matches }) => {
+    if (!matches && menuIsOpen()) setMenu(false);
+  });
 
   /* ---------------------------------------------------------------
    * Pointer spotlight on cards (delegated, so it covers rendered content)
