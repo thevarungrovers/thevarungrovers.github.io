@@ -44,6 +44,7 @@
 
 .typewriter {
   display: inline-flex;
+  min-inline-size: 16ch;
   align-items: baseline;
   color: var(--text);
   font-weight: 600;
@@ -142,8 +143,6 @@
   padding: 10px;
   background: var(--surface);
   border: 1px solid var(--border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-lg);
   animation: blob-morph 14s ease-in-out infinite alternate;
 }

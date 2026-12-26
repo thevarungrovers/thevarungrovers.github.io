@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="system-ui,sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#312e81"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <path d="M110 0H530V246Q530 274 502 274H138Q110 274 110 246Z" fill="#000"/>
+  <g font-size="19" fill="#fff">
+    <circle cx="150" cy="80" r="8" fill="#f59e0b"/><text x="174" y="86">api-server</text><text x="490" y="86" text-anchor="end" fill="#9ca3af">Needs you</text>
+    <circle cx="150" cy="140" r="8" fill="#3b82f6"/><text x="174" y="146">web-app</text><text x="490" y="146" text-anchor="end" fill="#9ca3af">Working</text>
+    <circle cx="150" cy="200" r="8" fill="#22c55e"/><text x="174" y="206">docs-site</text><text x="490" y="206" text-anchor="end" fill="#9ca3af">Done</text>
+  </g>
+  <text x="320" y="345" text-anchor="middle" font-size="30" font-weight="600" fill="#fff">Notchkeeper</text>
+</svg>

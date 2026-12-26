@@ -41,11 +41,19 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <!-- Icons -->
     <link
-      href="assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css"
       rel="stylesheet"
     />
 
@@ -58,15 +66,11 @@
     <link rel="stylesheet" href="assets/css/technology.css" />
     <link rel="stylesheet" href="assets/css/contact.css" />
     <link rel="stylesheet" href="assets/css/footer.css" />
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/script.js" defer></script>
   </head>
 
   <body>
-    <!-- Preloader -->
-    <div id="preloader" aria-hidden="true">
-      <div class="preloader-mark">VG</div>
-      <div class="preloader-bar"><span></span></div>
-    </div>
-
     <!-- Scroll progress -->
     <div class="scroll-progress" aria-hidden="true">
       <span id="scroll-bar"></span>
@@ -74,9 +78,6 @@
 
     <!-- Ambient background -->
     <div class="ambient" aria-hidden="true">
-      <span class="orb orb-1"></span>
-      <span class="orb orb-2"></span>
-      <span class="orb orb-3"></span>
       <span class="grid-overlay"></span>
     </div>
 
@@ -125,6 +126,7 @@
         </div>
       </div>
     </header>
+    <div class="nav-scrim" aria-hidden="true"></div>
     <!-- End Header -->
 
     <!-- ======= Hero ======= -->
@@ -175,7 +177,7 @@
         <div class="hero-visual" data-reveal style="--d: 200ms">
           <div class="portrait">
             <div class="portrait-ring"></div>
-            <img src="assets/img/team/me.png" alt="Varun Grover" />
+            <img src="assets/img/team/me.webp" alt="Varun Grover" fetchpriority="high" />
             <span class="portrait-badge badge-role">
               <i class="bi bi-briefcase"></i> Project Manager
             </span>
@@ -208,7 +210,7 @@
 
     <main id="main">
       <!-- ======= Works ======= -->
-      <section id="works" class="section">
+      <section id="works" tabindex="-1" class="section">
         <div class="container">
           <header class="section-head" data-reveal>
             <span class="section-kicker">01 &mdash; Portfolio</span>
@@ -223,7 +225,7 @@
       </section>
 
       <!-- ======= About ======= -->
-      <section id="about" class="section section-alt">
+      <section id="about" tabindex="-1" class="section section-alt">
         <div class="container">
           <header class="section-head" data-reveal>
             <span class="section-kicker">02 &mdash; Profile</span>
@@ -233,7 +235,7 @@
           <div class="bento">
             <article class="bento-card bento-lead spotlight" data-reveal>
               <div class="bento-avatar">
-                <img src="assets/img/team/me.png" alt="Varun Grover" />
+                <img src="assets/img/team/me.webp" alt="Varun Grover" loading="lazy" decoding="async" />
               </div>
               <div class="bento-lead-body">
                 <h3>Varun Grover</h3>
@@ -312,7 +314,7 @@
       </section>
 
       <!-- ======= Experience ======= -->
-      <section id="experience" class="section">
+      <section id="experience" tabindex="-1" class="section">
         <div class="container">
           <header class="section-head" data-reveal>
             <span class="section-kicker">03 &mdash; Career</span>
@@ -323,7 +325,7 @@
       </section>
 
       <!-- ======= Education ======= -->
-      <section id="education" class="section section-alt">
+      <section id="education" tabindex="-1" class="section section-alt">
         <div class="container">
           <header class="section-head" data-reveal>
             <span class="section-kicker">04 &mdash; Learning</span>
@@ -334,7 +336,7 @@
       </section>
 
       <!-- ======= Certifications ======= -->
-      <section id="certifications" class="section">
+      <section id="certifications" tabindex="-1" class="section">
         <div class="container">
           <header class="section-head" data-reveal>
             <span class="section-kicker">05 &mdash; Credentials</span>
@@ -362,7 +364,7 @@
       </section>
 
       <!-- ======= Contact ======= -->
-      <section id="contact" class="section">
+      <section id="contact" tabindex="-1" class="section">
         <div class="container">
           <header class="section-head" data-reveal>
             <span class="section-kicker">07 &mdash; Contact</span>
@@ -496,8 +498,5 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- Scripts -->
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/script.js"></script>
   </body>
 </html>

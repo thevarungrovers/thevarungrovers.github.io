@@ -162,9 +162,9 @@
            data-reveal
            style="--d: ${index * 90}ms">
           <div class="work-media">
-            <img src="${esc(work.image_address)}" alt="${esc(
-          work.name
-        )}" loading="lazy" />
+            <img src="${esc(work.image_address)}" alt="" loading="lazy" decoding="async" />
+            ${work.video_address ? `<video muted playsinline loop preload="none" aria-hidden="true"
+                   data-src="${esc(work.video_address)}"></video>` : ""}
           </div>
           <div class="work-body">
             <div class="work-head">
@@ -179,6 +179,37 @@
       .join("");
 
     reveal(grid);
+
+    if (typeof IntersectionObserver !== "function") return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const visible = new Set();
+    const play = (video) => {
+      if (motion.matches || !video.canPlayType('video/webm; codecs="vp9"')) return;
+      if (!video.src) video.src = video.dataset.src;
+      video.play().catch(() => {});
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, intersectionRatio }) => {
+        if (intersectionRatio >= 0.25) {
+          visible.add(target);
+          play(target);
+        } else {
+          visible.delete(target);
+          target.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+
+    grid.querySelectorAll("video").forEach((video) => {
+      video.addEventListener("playing", () => video.classList.add("is-playing"));
+      video.addEventListener("pause", () => video.classList.remove("is-playing"));
+      observer.observe(video);
+    });
+
+    motion.addEventListener("change", () => {
+      visible.forEach((video) => motion.matches ? video.pause() : play(video));
+    });
   }
 
   function renderTechnologies(data) {
@@ -186,9 +217,8 @@
     const trackB = document.getElementById("tech-track-2");
     if (!trackA || !trackB) return;
 
-    // --i staggers the idle bob so a row reads as a travelling wave.
-    const chip = (tech, i) => `
-      <span class="tech-chip" style="--i: ${i}">
+    const chip = (tech) => `
+      <span class="tech-chip">
         <span class="tech-chip-inner">
           ${tech.image_address ? `<img src="${esc(tech.image_address)}" alt="" loading="lazy" />` : ""}
           <span class="tech-chip-name">${esc(tech.name)}</span>
@@ -198,37 +228,29 @@
     const split = Math.ceil(data.length / 2);
     const rows = [data.slice(0, split), data.slice(split)];
 
-    function fill() {
-      [trackA, trackB].forEach((track, i) => {
-        const row = rows[i].length ? rows[i] : data;
-        const markup = row.map(chip).join("");
+    [trackA, trackB].forEach((track, index) => {
+      const row = rows[index].length ? rows[index] : data;
+      const markup = row.map(chip).join("");
+      track.innerHTML = markup + '<span class="tech-chip-repeats" aria-hidden="true"></span>';
+      const repeats = track.lastElementChild;
+      const first = track.firstElementChild;
+      const last = repeats.previousElementSibling;
+      if (!last) return;
+      let copies = 0;
 
-        // Measure one pass, then repeat it until a single half is wider than
-        // the viewport — otherwise the -50% keyframe exposes a gap.
-        track.innerHTML = markup;
-        const pass = track.scrollWidth || 1;
-        // Floor the target so a mid-layout measurement of 0 cannot leave the
-        // track too short to cover the screen.
-        const viewport = Math.max(
-          window.innerWidth || 0,
-          document.documentElement.clientWidth || 0,
-          1280
-        );
-        let copies = Math.ceil((viewport + 200) / pass);
-        copies = Math.min(Math.max(copies, 2), 12);
+      const fill = () => {
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const pass = last.offsetLeft + last.offsetWidth - first.offsetLeft + gap;
+        const needed = Math.max(1, Math.ceil(track.parentElement.clientWidth / pass));
+        if (!Number.isFinite(needed) || needed === copies) return;
+        copies = needed;
+        repeats.innerHTML = markup.repeat(copies * 2 - 1);
+      };
 
-        // Two identical halves, so translateX(-50%) loops seamlessly.
-        track.innerHTML = markup +
-          `<span class="tech-chip-repeats" aria-hidden="true">${markup.repeat(copies * 2 - 1)}</span>`;
-      });
-    }
-
-    fill();
-
-    let resizeTimer;
-    window.addEventListener("resize", () => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(fill, 250);
+      const observer = new ResizeObserver(fill);
+      observer.observe(track.parentElement);
+      document.fonts?.ready.then(fill);
+      fill();
     });
   }
 
