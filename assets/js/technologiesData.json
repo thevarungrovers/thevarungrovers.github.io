@@ -1,6 +1,6 @@
 [
   {
-    "name": "PHP (Yii1, Yii2)",
+    "name": "PHP",
     "image_address": "assets/img/technology/php.png"
   },
   {
@@ -16,38 +16,17 @@
     "image_address": "assets/img/technology/javascript.png"
   },
   {
-    "name": "AI agents with guardrails"
-  },
-  {
     "name": "MCP servers"
   },
   {
     "name": "Claude Code"
   },
   {
-    "name": "Multi-agent coding workflows"
-  },
-  {
     "name": "Git / GitHub",
     "image_address": "assets/img/technology/git.png"
   },
   {
-    "name": "Code review"
-  },
-  {
-    "name": "SonarQube"
-  },
-  {
-    "name": "Docker"
-  },
-  {
-    "name": "Grafana / Loki"
-  },
-  {
     "name": "Jira"
-  },
-  {
-    "name": "Demand forecasting pipelines"
   },
   {
     "name": "Metabase"
@@ -56,27 +35,18 @@
     "name": "SQLite"
   },
   {
-    "name": "Google Cloud Storage"
-  },
-  {
     "name": "Google Apps Script"
   },
   {
-    "name": "Meta Marketing API"
+    "name": "Meta Ads"
   },
   {
-    "name": "Google Ads API"
+    "name": "Google Ads"
   },
   {
-    "name": "Apple Ads API"
-  },
-  {
-    "name": "YouTube Data and Analytics APIs"
+    "name": "Apple Ads"
   },
   {
     "name": "Google Merchant Center"
-  },
-  {
-    "name": "ERP integrations"
   }
 ]
