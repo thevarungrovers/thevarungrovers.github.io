@@ -163,8 +163,8 @@
            style="--d: ${index * 90}ms">
           <div class="work-media">
             <img src="${esc(work.image_address)}" alt="" loading="lazy" decoding="async" />
-            <video muted playsinline loop preload="none" aria-hidden="true"
-                   data-src="${esc(work.video_address)}"></video>
+            ${work.video_address ? `<video muted playsinline loop preload="none" aria-hidden="true"
+                   data-src="${esc(work.video_address)}"></video>` : ""}
           </div>
           <div class="work-body">
             <div class="work-head">

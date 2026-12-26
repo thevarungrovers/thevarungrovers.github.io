@@ -1,26 +1,16 @@
 [
   {
-    "name": "Calculator",
-    "description": "This calculator application developed in C# using Windows Forms with .NET Framework. The application provides three main functionalities: a Simple Calculator, a Scientific Calculator, and a Currency Converter (in offline mode) using data from a text file.",
-    "image_address": "assets/img/works/calculator.webp",
-    "video_address": "assets/img/works/calculator.webm",
-    "project_link": "https://github.com/thevarungrovers/Calculator",
-    "tags": ["C#", "Windows Forms", ".NET"]
+    "name": "Notchkeeper",
+    "description": "A macOS app that turns the MacBook notch into a Dynamic Island for coding agents, showing which sessions are working, finished or waiting on you.",
+    "image_address": "assets/img/works/notchkeeper.svg",
+    "project_link": "https://github.com/thevarungrovers/notchkeeper",
+    "tags": ["Swift", "macOS", "Shell"]
   },
   {
-    "name": "Books Inventory Management System",
-    "description": "A user-friendly application developed to manage the books inventory using C programming language.",
-    "image_address": "assets/img/works/Books-Inventory.webp",
-    "video_address": "assets/img/works/Books-Inventory.webm",
-    "project_link": "https://github.com/thevarungrovers/Books-Inventory",
-    "tags": ["C", "CLI", "File I/O"]
-  },
-  {
-    "name": "Harry Potter: World of Magic",
-    "description": "This is a React JS web app that uses PotterDB API for Potions, Books, and Movies, and HP-API for Character info.",
-    "image_address": "assets/img/works/harry-potter.webp",
-    "video_address": "assets/img/works/harry-potter.webm",
-    "project_link": "https://github.com/thevarungrovers/Harry-Potter",
-    "tags": ["React JS", "REST API", "JavaScript"]
+    "name": "Agent Memory MCP",
+    "description": "A local MCP server that gives coding agents shared, persistent memory of bugs, patterns and standing rules, so they don't repeat mistakes.",
+    "image_address": "assets/img/works/agent-memory-mcp.svg",
+    "project_link": "https://github.com/thevarungrovers/agent-memory-mcp",
+    "tags": ["TypeScript", "MCP", "SQLite"]
   }
 ]
